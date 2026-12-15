@@ -21,11 +21,13 @@ jobs:
     steps:
       - id: vars
         shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
           raw="${GITHUB_REF_NAME}"
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            raw='${{ inputs.version }}'
+            raw="${INPUT_VERSION}"
           fi
           raw="${raw#openclaw-}"
           case "${raw}" in
